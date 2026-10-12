@@ -102,8 +102,8 @@ async function probeEndpoint(
         const detectedIp = data.ip || baseUrl.replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
         const source = sourceOverride || (
           baseUrl.includes('.local') || baseUrl.includes('vega-esp32') ? 'mdns' :
-          baseUrl.includes('192.168.4.1') ? 'ap' :
-          'direct'
+            baseUrl.includes('192.168.4.1') ? 'ap' :
+              'direct'
         );
 
         return {
@@ -242,7 +242,7 @@ async function detectBrowserLocalIps(): Promise<string[]> {
         .catch(() => resolve([]));
 
       const timer = setTimeout(() => {
-        try { pc.close(); } catch {}
+        try { pc.close(); } catch { }
         resolve(detectedIps);
       }, 600);
 
@@ -381,7 +381,7 @@ export async function discoverEsp32(
   if (!savedCandidate && typeof window !== 'undefined') {
     try {
       savedCandidate = localStorage.getItem('vega_ide_esp32_ip') || undefined;
-    } catch {}
+    } catch { }
   }
 
   if (savedCandidate) {
@@ -399,7 +399,7 @@ export async function discoverEsp32(
       if (typeof window !== 'undefined') {
         try {
           localStorage.setItem('vega_ide_esp32_ip', cachedSuccess.ip);
-        } catch {}
+        } catch { }
       }
       return cachedSuccess;
     }
@@ -416,10 +416,10 @@ export async function discoverEsp32(
     Promise<{ result: DiscoveredEsp32 | null; subnets?: ActiveSubnetInfo[]; arpIps?: string[] }>,
     ...Promise<DiscoveredEsp32 | null>[]
   ] = [
-    probeLocalHelper(undefined, 5500),
-    probeServerDiscovery(undefined, 5500),
-    ...MDNS_CANDIDATES.map((candidate) => probeEndpoint(candidate, 1800)),
-  ];
+      probeLocalHelper(undefined, 5500),
+      probeServerDiscovery(undefined, 5500),
+      ...MDNS_CANDIDATES.map((candidate) => probeEndpoint(candidate, 1800)),
+    ];
 
   let detectedSubnetPrefixes: string[] = [];
   let detectedArpIps: string[] = [];
@@ -432,7 +432,7 @@ export async function discoverEsp32(
       if (typeof window !== 'undefined') {
         try {
           localStorage.setItem('vega_ide_esp32_ip', helperRes.ip);
-        } catch {}
+        } catch { }
       }
       return helperRes;
     }
@@ -449,7 +449,7 @@ export async function discoverEsp32(
       if (typeof window !== 'undefined') {
         try {
           localStorage.setItem('vega_ide_esp32_ip', serverBridgeRes.result.ip);
-        } catch {}
+        } catch { }
       }
       return serverBridgeRes.result;
     }
@@ -460,11 +460,11 @@ export async function discoverEsp32(
       if (typeof window !== 'undefined') {
         try {
           localStorage.setItem('vega_ide_esp32_ip', validMdns.ip);
-        } catch {}
+        } catch { }
       }
       return validMdns;
     }
-  } catch {}
+  } catch { }
 
   // --------------------------------------------------------------------------
   // STAGE 4: Dynamically Detected Active Subnet Fast Sweep
@@ -474,7 +474,7 @@ export async function discoverEsp32(
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem('vega_ide_esp32_ip', subnetResult.ip);
-      } catch {}
+      } catch { }
     }
     return subnetResult;
   }
