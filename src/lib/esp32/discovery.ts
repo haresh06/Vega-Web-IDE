@@ -416,8 +416,8 @@ export async function discoverEsp32(
     Promise<{ result: DiscoveredEsp32 | null; subnets?: ActiveSubnetInfo[]; arpIps?: string[] }>,
     ...Promise<DiscoveredEsp32 | null>[]
   ] = [
-      probeLocalHelper(undefined, 5500),
-      probeServerDiscovery(undefined, 5500),
+      probeLocalHelper(undefined, 20000),
+      probeServerDiscovery(undefined, 20000),
       ...MDNS_CANDIDATES.map((candidate) => probeEndpoint(candidate, 1800)),
     ];
 
